@@ -6,20 +6,32 @@ Model: A Go struct holding the complete state of your application
 package ui
 
 import (
-	"fmt"
 	"log"
 	"os"
+	"path/filepath"
 
+	"charm.land/bubbles/v2/list"
 	"charm.land/bubbles/v2/textarea"
 	"charm.land/bubbles/v2/textinput"
 	tea "charm.land/bubbletea/v2"
 )
+
+
+type Item struct {
+	title, desc string
+}
+
+func (i Item) Title() string       { return i.title }
+func (i Item) Description() string { return i.desc }
+func (i Item) FilterValue() string { return i.title }
 
 type Model struct {
 	newFileInput           textinput.Model
 	createFileInputVisible bool
 	currentFile            *os.File
 	textarea               textarea.Model
+	list                   list.Model
+	showingList            bool
 	width                  int
 	height                 int
 	quitting               bool
@@ -27,7 +39,6 @@ type Model struct {
 }
 
 func InitialModel() Model {
-
 	err := os.MkdirAll(vaultDir, 0750)
 	if err != nil {
 		log.Fatal(err)
@@ -36,7 +47,6 @@ func InitialModel() Model {
 	// initialize new file input
 	ti := textinput.New()
 	ti.Placeholder = "Enter file name"
-	ti.Focus()
 	ti.CharLimit = 156
 	ti.SetWidth(20)
 	ti.SetStyles(fileInputStyles())
@@ -46,12 +56,17 @@ func InitialModel() Model {
 	ta.Placeholder = "Once upon a time..."
 	ta.ShowLineNumbers = false
 	ta.SetStyles(textarea.DefaultStyles(true)) // default to dark styles.
-	ta.Focus()
+
+	// list files
+	notesList := ListFiles()
+	finalList := list.New(notesList, list.NewDefaultDelegate(), 0, 0)
+	finalList.Title = "All Notes"
 
 	return Model{
 		newFileInput:           ti,
 		createFileInputVisible: false,
 		textarea:               ta,
+		list:                   finalList,
 	}
 }
 
@@ -62,11 +77,12 @@ func NewModel() Model {
 func (m Model) Init() tea.Cmd {
 	return nil
 }
+
 func init() {
 	homeDir, err := os.UserHomeDir()
 	if err != nil {
 		log.Fatal("Error getting home directory", err)
 	}
 
-	vaultDir = fmt.Sprintf("%s/.flint", homeDir)
+	vaultDir = filepath.Join(homeDir, ".flint")
 }

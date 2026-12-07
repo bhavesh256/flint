@@ -17,14 +17,19 @@ func (m Model) View() tea.View {
 	}
 
 	welcome := titleStyle.Render("Welcome to Flint")
-	help := helpStyle.Render("Ctrl+c: quit	Ctrl+n: new note")
-	view := ""
-	if m.createFileInputVisible {
+	help := helpStyle.Render("Ctrl+n: new  •  Ctrl+l: list  •  Ctrl+s: save  •  Del: delete  •  Esc: back  •  Ctrl+c: quit")
+	var view string
+	if m.showingList {
+		view = docStyle.Render(m.list.View())
+	} else if m.createFileInputVisible {
 		view = m.newFileInput.View()
+	} else if m.currentFile != nil {
+		view = m.textarea.View()
 	}
 
-	if m.currentFile != nil {
-		view = m.textarea.View()
+	// show any file/save error instead of breaking the screen with fmt.Println
+	if m.err != nil {
+		view = fmt.Sprintf("Error: %v\n\n%s", m.err, view)
 	}
 
 	return tea.NewView(

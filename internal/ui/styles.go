@@ -19,6 +19,8 @@ var (
 			PaddingTop(2).
 			PaddingLeft(2).
 			PaddingRight(2)
+
+	docStyle = lipgloss.NewStyle().Margin(1, 2)
 )
 
 func fileInputStyles() textinput.Styles {
