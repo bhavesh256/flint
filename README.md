@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="./public/flint_logo.png" alt="Flint Logo" width="140" />
+<img src="./public/flint_logo.png" alt="Flint Logo" width="240" />
 
 **Strike a spark. Capture thoughts in plain Markdown.**
 
