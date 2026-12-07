@@ -25,7 +25,9 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 
 	case tea.WindowSizeMsg:
 		h, v := docStyle.GetFrameSize()
-		m.list.SetSize(msg.Width-h, max(5, msg.Height-v-8))
+		m.list.SetSize(msg.Width-h-8, max(5, msg.Height-v-11))
+		m.textarea.SetWidth(max(36, msg.Width-14))
+		m.textarea.SetHeight(max(6, msg.Height-11))
 		m.width = msg.Width
 		m.height = msg.Height
 

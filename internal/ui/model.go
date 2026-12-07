@@ -59,8 +59,9 @@ func InitialModel() Model {
 
 	// list files
 	notesList := ListFiles()
-	finalList := list.New(notesList, list.NewDefaultDelegate(), 0, 0)
-	finalList.Title = "All Notes"
+	finalList := list.New(notesList, customListDelegate(), 0, 0)
+	finalList.SetShowTitle(false)
+	finalList.SetShowHelp(false) // removes the duplicate grey help bar inside the box
 
 	return Model{
 		newFileInput:           ti,
