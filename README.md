@@ -34,7 +34,7 @@ Flint is a keyboard-driven Markdown note manager built for the terminal using [B
 ### 1. Using Make (Linux / macOS / WSL)
 
 ```bash
-git clone [https://github.com/bhavesh256/flint.git](https://github.com/bhavesh256/flint.git)
+git clone https://github.com/bhavesh256/flint.git
 cd flint
 make run
 ```
@@ -50,7 +50,7 @@ Available Makefile targets:
 ### 2. Using Go Directly (Cross-Platform)
 
 ```bash
-git clone [https://github.com/bhavesh256/flint.git](https://github.com/bhavesh256/flint.git)
+git clone https://github.com/bhavesh256/flint.git
 cd flint
 go run ./cmd/flint
 ```
@@ -65,7 +65,7 @@ go build -o flint ./cmd/flint
 ### 3. Install Globally
 
 ```bash
-go install [github.com/bhavesh256/flint/cmd/flint@latest](https://github.com/bhavesh256/flint/cmd/flint@latest)
+go install https://github.com/bhavesh256/flint/cmd/flint@latest
 ```
 
 ## Keybindings
