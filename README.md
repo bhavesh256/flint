@@ -84,7 +84,7 @@ go build -o flint ./cmd/flint
 ### 3. Install Globally
 
 ```bash
-go install https://github.com/bhavesh256/flint/cmd/flint@latest
+go install github.com/bhavesh256/flint/cmd/flint@latest
 ```
 
 ## Keybindings
