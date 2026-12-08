@@ -33,4 +33,5 @@ go.work.sum
 # .idea/
 # .vscode/
 
-image.pngflint
+image.png
+flint
