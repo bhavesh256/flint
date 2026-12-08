@@ -119,22 +119,25 @@ go install github.com/bhavesh256/flint/cmd/flint@latest
 flint/
 ├── cmd/
 │   └── flint/
-│       └── main.go         # Application entry point
+│       └── main.go             # Application entry point
 ├── internal/
-│   ├── domain/             # Core domain models and logic
 │   └── ui/
-│       ├── messages.go     # Custom Bubble Tea message types
-│       ├── model.go        # Application state and initialization
-│       ├── styles.go       # Lip Gloss palette and component styles
-│       ├── update.go       # Event loop, keybindings, and file I/O
-│       └── view.go         # Terminal UI rendering
+│       ├── messages.go         # Custom Bubble Tea message types
+│       ├── model.go            # Application state and initialization
+│       ├── styles.go           # Lip Gloss palette and component styles
+│       ├── update.go           # Event loop, keybindings, and file I/O
+│       └── view.go             # Terminal UI rendering
 ├── public/
-│   └── flint_logo.png      # Project logo
-├── go.mod                  # Go module definition
-├── go.sum                  # Dependency checksums
-├── makefile                # Build, run, and clean automation
-├── LICENSE                 # Project license
-└── README.md               # Documentation
+│   ├── flint_logo.png          # Project logo
+│   ├── home.png                # Home screen screenshot
+│   ├── list.png                # Vault browser screenshot
+│   └── new_file.png            # Markdown editor screenshot
+├── .gitignore                  # Git ignore rules
+├── go.mod                      # Go module definition
+├── go.sum                      # Dependency checksums
+├── makefile                    # Build, run, and clean automation
+├── LICENSE                     # Project license
+└── README.md                   # Documentation
 ```
 
 ## Storage
