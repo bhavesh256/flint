@@ -14,6 +14,25 @@
 
 Flint is a keyboard-driven Markdown note manager built for the terminal using [Bubble Tea](https://github.com/charmbracelet/bubbletea), [Bubbles](https://github.com/charmbracelet/bubbles), and [Lip Gloss](https://github.com/charmbracelet/lipgloss). Notes are stored locally as plain `.md` files in `~/.flint`, keeping your vault portable and readable by any editor.
 
+## Screenshots
+
+<div align="center">
+
+### Home Screen
+<img src="./public/home.png" alt="Flint Home Screen" width="820" />
+
+<br />
+
+### Vault Browser
+<img src="./public/list.png" alt="Vault Note List" width="820" />
+
+<br />
+
+### Markdown Editor
+<img src="./public/new_file.png" alt="Markdown Editor" width="820" />
+
+</div>
+
 ## Features
 
 | Feature | Description |
