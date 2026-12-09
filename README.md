@@ -5,6 +5,7 @@
 **Strike a spark. Capture thoughts in plain Markdown.**
 
 [![Go Version](https://img.shields.io/badge/Go-1.21+-00ADD8?style=flat&logo=go)](https://go.dev/)
+[![Go Reference](https://pkg.go.dev/badge/github.com/bhavesh256/flint.svg)](https://pkg.go.dev/github.com/bhavesh256/flint)
 [![Charm](https://img.shields.io/badge/TUI-Bubble%20Tea-F59E0B?style=flat)](https://github.com/charmbracelet/bubbletea)
 [![License](https://img.shields.io/badge/License-MIT-27272A?style=flat)](./LICENSE)
 
